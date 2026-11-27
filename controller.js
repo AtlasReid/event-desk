@@ -37,6 +37,7 @@ const tabLink = document.querySelector('#display-tab');
 const preview = document.querySelector('#preview');
 const fireDialog = document.querySelector('#fire-dialog');
 const time = document.querySelector('#local-time');
+const copyrightYear = document.querySelector('#copyright-year');
 const formatter = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
 let connected = false;
 let launchTimeout;
@@ -162,6 +163,8 @@ function refreshClock() {
   if (time.textContent !== local) {
     time.textContent = local;
     time.dateTime = local;
+    const year = String(new Date(now).getFullYear());
+    if (copyrightYear.textContent !== year) copyrightYear.textContent = year;
   }
   renderStage(preview, session.getState(), now);
 }
