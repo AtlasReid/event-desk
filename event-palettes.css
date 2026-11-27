@@ -1,0 +1,126 @@
+/* These three colours also paint the controller's screen swatches. */
+[data-theme="nature"] {
+  --ed-paper: #1a302a;
+  --ed-ink: #f5f5ea;
+  --ed-accent: #c6dc99;
+}
+[data-theme="summer"] {
+  --ed-paper: #ffd47d;
+  --ed-ink: #35172e;
+  --ed-accent: #682538;
+  --ed-on-accent: #fff7e6;
+  --ed-glow: #ff9c7b;
+  --ed-panel-paper: #fff1d8;
+  --ed-panel-ink: #35172e;
+  --ed-panel-accent: #682538;
+}
+[data-theme="mono"] {
+  --ed-paper: #000000;
+  --ed-ink: #ffffff;
+  --ed-accent: #ffffff;
+  --ed-on-accent: #000000;
+  --ed-glow: #000000;
+  --ed-panel-paper: #ffffff;
+  --ed-panel-ink: #111111;
+  --ed-panel-accent: #222222;
+}
+[data-theme="ocean"] {
+  --ed-paper: #dceefe;
+  --ed-ink: #112d50;
+  --ed-accent: #164d80;
+  --ed-on-accent: #f6fbff;
+  --ed-glow: #b5d9f4;
+  --ed-panel-paper: #edf6ff;
+  --ed-panel-ink: #102e4a;
+  --ed-panel-accent: #164d80;
+}
+[data-theme="civic"] {
+  --ed-paper: #ffffff;
+  --ed-ink: #102332;
+  --ed-accent: #1d70b8;
+  --ed-on-accent: #ffffff;
+  --ed-glow: #f9fcff;
+  --ed-panel-paper: #ffffff;
+  --ed-panel-ink: #102332;
+  --ed-panel-accent: #1d70b8;
+}
+[data-theme="field"] {
+  --ed-paper: #292d22;
+  --ed-ink: #f8f2de;
+  --ed-accent: #e8d098;
+  --ed-on-accent: #292b20;
+  --ed-glow: #484c35;
+  --ed-secondary-accent: #ffae96;
+  --ed-panel-paper: #f2efdf;
+  --ed-panel-ink: #303529;
+  --ed-panel-accent: #705139;
+}
+[data-theme="foundry"] {
+  --ed-paper: #211c50;
+  --ed-ink: #fff7f0;
+  --ed-accent: #ffab79;
+  --ed-on-accent: #2b1942;
+  --ed-glow: #453376;
+  --ed-figure: var(--ed-accent);
+  --ed-panel-paper: #faf4f2;
+  --ed-panel-ink: #252052;
+  --ed-panel-accent: #a44220;
+}
+[data-theme="vitality"] {
+  --ed-paper: #131313;
+  --ed-ink: #ffffff;
+  --ed-accent: #fcbd01;
+  --ed-on-accent: #171509;
+  --ed-glow: #30302c;
+  --ed-figure: var(--ed-accent);
+  --ed-panel-paper: #faf9f5;
+  --ed-panel-ink: #151515;
+  --ed-panel-accent: #755500;
+  --ed-panel-stripe: #fcbd01;
+}
+[data-theme="tidal"] {
+  --ed-paper: #f5fcfb;
+  --ed-ink: #123c41;
+  --ed-accent: #006b70;
+  --ed-on-accent: #ffffff;
+  --ed-glow: #c9ece8;
+  --ed-panel-paper: #f6fcfb;
+  --ed-panel-ink: #16393f;
+  --ed-panel-accent: #006b70;
+}
+
+/* Nature retains its original scene and dial artwork. Both safety screens
+   use their own colours regardless of the event's selected theme. */
+.event-stage[data-theme]:not([data-theme="nature"], [data-scene="fire"], [data-scene="alarmTest"]) {
+  --stage-ink: var(--ed-ink);
+  --stage-accent: var(--ed-accent);
+  --stage-heading: var(--ed-accent);
+  --stage-figure: var(--ed-figure, var(--ed-ink));
+  --stage-glow: var(--ed-glow);
+  --stage-start: var(--ed-paper);
+  --stage-middle: color-mix(in srgb, var(--ed-paper) 74%, var(--ed-glow));
+  --stage-edge: color-mix(in srgb, var(--ed-paper) 43%, var(--ed-glow));
+  --stage-texture: color-mix(in srgb, var(--ed-ink) 10%, transparent);
+  --stage-detail: color-mix(in srgb, var(--ed-ink) 85%, var(--ed-paper));
+  --stage-rule: color-mix(in srgb, var(--ed-ink) 46%, transparent);
+  --stage-fine-rule: color-mix(in srgb, var(--ed-ink) 25%, transparent);
+  --stage-dial-line: color-mix(in srgb, var(--ed-ink) 62%, var(--ed-paper));
+  --stage-now-paper: var(--ed-accent);
+  --stage-now-ink: var(--ed-on-accent);
+  --stage-next-accent: var(--ed-secondary-accent, var(--ed-accent));
+  --stage-next-paper: color-mix(in srgb, var(--stage-next-accent) 14%, var(--ed-paper));
+  --stage-next-ink: var(--ed-ink);
+  --stage-panel-paper: var(--ed-panel-paper);
+  --stage-panel-ink: var(--ed-panel-ink);
+  --stage-panel-accent: var(--ed-panel-accent);
+  --stage-panel-rule: var(--ed-panel-stripe, color-mix(in srgb, var(--ed-panel-accent) 42%, var(--ed-panel-paper)));
+  --stage-panel-detail: color-mix(in srgb, var(--ed-panel-ink) 82%, var(--ed-panel-paper));
+  --stage-portrait-a: color-mix(in srgb, var(--ed-panel-accent) 17%, var(--ed-panel-paper));
+  --stage-portrait-b: color-mix(in srgb, var(--ed-panel-ink) 13%, var(--ed-panel-paper));
+  --stage-portrait-c: color-mix(in srgb, var(--ed-panel-accent) 25%, var(--ed-panel-paper));
+  --stage-portrait-d: color-mix(in srgb, var(--ed-panel-ink) 19%, var(--ed-panel-paper));
+}
+
+.event-stage[data-theme="mono"]:not([data-scene="fire"], [data-scene="alarmTest"])::before {
+  display: none;
+}

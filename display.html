@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F3">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="stage.css">
+  <link rel="stylesheet" href="panel-stage.css">
+  <title>Audience display · Atlas Reid</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #F8F7F3; font-family: system-ui, sans-serif; }
+    .display-window { position: fixed; inset: 0; }
+    .display-window .event-stage { height: 100%; border-radius: 0; }
+    .screen-controls { position: fixed; z-index: 1; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); text-align: right; }
+    .screen-controls button { display: inline-flex; align-items: center; gap: 8px; font: 500 14px/1 system-ui, sans-serif; padding: 12px 15px; color: #263B39; background: #F8F7F3; border: 1px solid #D5D9D0; border-radius: 7px; cursor: pointer; }
+    .screen-controls button:focus-visible { outline: 3px solid #d3e8a6; outline-offset: 3px; }
+    .screen-controls button[hidden] { display: none; }
+    .screen-controls p { margin: 0 0 8px; padding: 8px 12px; color: #263B39; background: #F8F7F3; border-radius: 5px; font-size: 14px; }
+    .screen-controls p:empty { display: none; }
+    body.controls-idle { cursor: none; }
+    body.controls-idle .screen-controls:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main class="display-window" id="audience" aria-label="Audience display"></main>
+  <div class="screen-controls">
+    <p id="fullscreen-feedback" role="status"></p>
+    <button type="button" id="fullscreen" title="Toggle full screen (F)" hidden>
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M7 17H3v-4m10 4h4v-4"/></svg>
+      <span>Full screen</span>
+    </button>
+  </div>
+  <script type="module" src="display.js"></script>
+</body>
+</html>

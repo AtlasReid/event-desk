@@ -1,0 +1,160 @@
+.event-stage[data-scene="panel"] {
+  color: var(--stage-panel-ink, #263b39);
+  background: var(--stage-panel-paper, #f8f7f3);
+}
+.event-stage[data-scene="panel"]::before,
+.event-stage[data-scene="panel"] .ed-marks { display: none; }
+.event-stage[data-scene="panel"] .ed-label {
+  top: 4.2%;
+  left: 3.75%;
+  color: var(--stage-panel-detail, #485a50);
+}
+.event-stage[data-scene="panel"] .ed-label::before { background: var(--stage-panel-accent, #426345); }
+.event-stage[data-scene="panel"] .ed-label:is([data-brand="name"], [data-brand="logo"]) {
+  top: 2.2%;
+  height: 7%;
+  left: 3.75%;
+  width: 92.5%;
+}
+.event-stage[data-scene="panel"] .ed-brand-logo { width: 24cqw; }
+.event-stage[data-scene="panel"] .ed-copy-area {
+  inset: 10.4% 3.75% 4.2%;
+  align-items: stretch;
+}
+.event-stage[data-scene="panel"] .ed-label[hidden] + .ed-copy-area { top: 4.4%; }
+.event-stage[data-scene="panel"] .ed-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ed-panel-head {
+  flex: none;
+  padding-bottom: calc(1.65cqw * var(--ed-fit));
+  border-bottom: min(.46cqw, .82cqh) solid var(--stage-panel-rule, #dce6df);
+}
+.event-stage .ed-panel-title {
+  color: var(--stage-panel-ink, #263b39);
+  font: 650 calc(min(4.35cqw, 7.74cqh) * var(--ed-fit)) / 1.06 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.042em;
+}
+.event-stage .ed-panel-subtitle {
+  margin: .3em 0 0;
+  color: var(--stage-panel-detail, #48534f);
+  font-size: calc(min(2.15cqw, 3.82cqh) * var(--ed-fit));
+  line-height: 1.18;
+  white-space: pre-line;
+}
+.ed-panel-people, .ed-panel-sponsor-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+.ed-panel-people {
+  --ed-portrait-height: min(16cqw, 29cqh);
+  flex: none;
+  grid-template-columns: repeat(var(--ed-speaker-columns), minmax(0, 1fr));
+  gap: calc(1.5cqw * var(--ed-fit)) 2.45cqw;
+  margin-top: calc(2cqw * var(--ed-fit));
+}
+.ed-panel-people:is([data-count="1"], [data-count="2"], [data-count="3"]) {
+  --ed-portrait-height: min(21cqw, 33cqh);
+  max-width: min(100%, calc(var(--ed-speaker-columns) * 30cqw));
+}
+.ed-panel-people[data-rows="two"] { --ed-portrait-height: min(9.8cqw, 17cqh); }
+.ed-panel-person { min-width: 0; }
+.ed-panel-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  height: calc(var(--ed-portrait-height) * var(--ed-fit));
+  background: var(--stage-portrait-a, #dce5d8);
+  color: var(--stage-panel-ink, #536c58);
+}
+.ed-panel-person:nth-child(4n + 2) .ed-panel-portrait { background: var(--stage-portrait-b, #e3e2d7); color: var(--stage-panel-ink, #686950); }
+.ed-panel-person:nth-child(4n + 3) .ed-panel-portrait { background: var(--stage-portrait-c, #dae5e4); color: var(--stage-panel-ink, #526966); }
+.ed-panel-person:nth-child(4n + 4) .ed-panel-portrait { background: var(--stage-portrait-d, #e9dfd6); color: var(--stage-panel-ink, #796754); }
+.ed-panel-initials {
+  font: 400 calc(min(6.2cqw, 11cqh) * var(--ed-fit)) / 1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.065em;
+}
+.ed-panel-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+.event-stage .ed-panel-name {
+  margin: .57em 0 0;
+  color: var(--stage-panel-ink, #263b39);
+  font: 640 calc(min(2.21cqw, 3.94cqh) * var(--ed-fit)) / 1.13 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.025em;
+}
+.event-stage .ed-panel-role {
+  margin: .42em 0 0;
+  color: var(--stage-panel-detail, #48534f);
+  font-size: calc(min(1.78cqw, 3.16cqh) * var(--ed-fit));
+  line-height: 1.22;
+  white-space: pre-wrap;
+}
+.ed-panel-sponsors {
+  flex: none;
+  margin-top: auto;
+  padding-top: calc(1.8cqw * var(--ed-fit));
+  padding-bottom: .45cqw;
+}
+.event-stage .ed-panel-sponsor-label {
+  margin: 0 0 .53em;
+  color: var(--stage-panel-detail, #53625a);
+  font-size: calc(min(1.16cqw, 2.06cqh) * var(--ed-fit));
+  line-height: 1;
+  font-weight: 650;
+}
+.ed-panel-sponsor-list {
+  grid-template-columns: repeat(var(--ed-sponsor-count), minmax(0, 1fr));
+  align-items: center;
+  gap: calc(.9cqw * var(--ed-fit)) 2cqw;
+}
+.ed-panel-sponsor {
+  min-width: 0;
+  color: var(--stage-panel-ink, #334c40);
+  font-size: calc(min(1.9cqw, 3.38cqh) * var(--ed-fit));
+  font-weight: 650;
+  line-height: 1.1;
+}
+.ed-panel-sponsor-logo {
+  display: block;
+  width: min(100%, 19cqw);
+  height: calc(min(4.6cqw, 8.2cqh) * var(--ed-fit));
+  object-fit: contain;
+  object-position: left center;
+}
+@container (max-aspect-ratio: 1/1) {
+  .event-stage[data-scene="panel"] .ed-label { top: 3.3%; left: 5%; }
+  .event-stage[data-scene="panel"] .ed-label:is([data-brand="name"], [data-brand="logo"]) { top: 1.7%; left: 5%; height: 5.8%; width: 90%; }
+  .event-stage[data-scene="panel"] .ed-brand-logo { width: 37cqw; }
+  .event-stage[data-scene="panel"] .ed-copy-area { inset: 8.3% 5% 3.4%; }
+  .ed-panel-head { padding-bottom: calc(2.6cqw * var(--ed-fit)); }
+  .event-stage .ed-panel-title { font-size: calc(7.1cqw * var(--ed-fit)); }
+  .event-stage .ed-panel-subtitle { font-size: calc(3.8cqw * var(--ed-fit)); }
+  .ed-panel-people, .ed-panel-people:is([data-count="1"], [data-count="2"], [data-count="3"]) {
+    --ed-portrait-height: min(30cqw, 17cqh);
+    grid-template-columns: repeat(min(2, var(--ed-speaker-columns)), minmax(0, 1fr));
+    gap: calc(3cqw * var(--ed-fit)) 3cqw;
+    margin-top: calc(3.4cqw * var(--ed-fit));
+    max-width: none;
+  }
+  .ed-panel-people[data-count="1"] { max-width: 58cqw; }
+  .ed-panel-people[data-rows="two"] { --ed-portrait-height: min(21cqw, 12cqh); }
+  .ed-panel-initials { font-size: calc(9cqw * var(--ed-fit)); }
+  .event-stage .ed-panel-name { font-size: calc(4.4cqw * var(--ed-fit)); margin-top: .45em; }
+  .event-stage .ed-panel-role { font-size: calc(3.6cqw * var(--ed-fit)); }
+  .ed-panel-sponsors { padding-top: calc(3cqw * var(--ed-fit)); }
+  .event-stage .ed-panel-sponsor-label { font-size: calc(2.7cqw * var(--ed-fit)); }
+  .ed-panel-sponsor-list { grid-template-columns: repeat(min(4, var(--ed-sponsor-count)), minmax(0, 1fr)); gap: 1.6cqw 2cqw; }
+  .ed-panel-sponsor { font-size: calc(3.1cqw * var(--ed-fit)); }
+  .ed-panel-sponsor-logo { width: min(100%, 26cqw); height: calc(6cqw * var(--ed-fit)); }
+}
